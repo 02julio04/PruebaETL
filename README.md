@@ -59,6 +59,11 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 
 **Resultado:** Base de datos SQL Server completa con datos normalizados y relaciones establecidas.
 
+**Evidencia:** 
+
+<img width="1778" height="842" alt="image" src="https://github.com/user-attachments/assets/f5653cbb-beeb-4e02-8cdd-f4287ec45fc7" />
+
+
 ---
 
 ## 🔧 Decisiones Técnicas
