@@ -6,7 +6,6 @@
 2. [Flujo del Proceso](#flujo-del-proceso)
 3. [Decisiones Técnicas](#decisiones-técnicas)
 4. [Problemas y Soluciones](#problemas-y-soluciones)
-5. [Estructura de Archivos](#estructura-de-archivos)
 
 ---
 
@@ -32,7 +31,6 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 3. Normalización de fechas a formato ISO (YYYY-MM-DD)
 4. Extracción de ciudades y segmentos únicos a tablas separadas
 5. Generación de IDs de referencia
-6. Guardado en `cleanData/` con UTF-8 BOM
 
 ### Paso 2: Normalización de Ventas (`normalizar_ventas.py`)
 
@@ -41,7 +39,6 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 3. Normalización de fechas
 4. Extracción de canales y monedas únicos a tablas separadas
 5. Generación de IDs de referencia
-6. Guardado en `cleanData/` con UTF-8 BOM
 
 ### Paso 3: Generación del Esquema SQL (`crear_base_datos.py`)
 
@@ -87,7 +84,6 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 **Razón:** Números pueden venir formateados como texto. Necesario para cálculos precisos.
 
 ### 5. Tablas RAW vs Normalizadas
-**Decisión:** Mantener ambas capas de datos.
 
 **Razón:** 
 - **RAW:** Auditoría, depuración, reprocesamiento, cumplimiento legal
@@ -105,8 +101,6 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 - **Tablas de negocio:** IDs preservados del CSV original
 - **Foreign Keys:** Integridad referencial entre todas las tablas
 
-### 8. Índices
-Índices creados en todas las claves foráneas y campos de búsqueda frecuente (fecha en ventas) para optimizar JOINs y consultas.
 
 ---
 
@@ -133,7 +127,6 @@ Proceso ETL para normalizar datos de clientes y ventas, corrigiendo codificació
 **Solución:** Normalización relacional con tablas maestras, reducción ~80% de redundancia.
 
 ---
-
 ## 🧪 Comandos para Probar
 
 ### 1. Normalizar Datos de Clientes
@@ -166,8 +159,4 @@ python crear_base_datos.py
 1. Abrir SQL Server Management Studio (SSMS)
 2. Conectarse al servidor SQL Server
 3. Abrir el archivo `crear_base_datos.sql`
-4. Ejecutar el script completo (F5)
-
-
-
-
+4. Ejecutar el script completo 
